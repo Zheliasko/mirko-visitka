@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Мирко Лялькович — Визитка</title>
+  <style>
+    :root {
+      --primary: #c9a99e;
+      --accent: #f5d0c5;
+      --secondary: #e8b4b8;
+      --glow: #fad4c0;
+      --bg-soft: #fef7f4;
+      --bg-warm: #fce8e3;
+      --cream: #fffaf8;
+      --text-dark: #5c4a47;
+      --text-light: #fffaf8;
+      --card-bg: rgba(255, 250, 248, 0.95);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(1rem, 2vw, 1.125rem);
+      line-height: 1.6;
+      color: var(--text-dark);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* Background — мягкий тёплый градиент */
+    body::before {
+      content: "";
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: -2;
+      background: linear-gradient(
+        180deg,
+        var(--bg-soft) 0%,
+        #fdf0ed 30%,
+        var(--bg-warm) 60%,
+        #fce4de 100%
+      );
+    }
+
+    body::after {
+      content: "";
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 40%;
+      z-index: -1;
+      background: radial-gradient(
+        ellipse 90% 60% at 50% 110%,
+        rgba(250, 212, 192, 0.4) 0%,
+        rgba(245, 208, 197, 0.2) 50%,
+        transparent 80%
+      );
+      pointer-events: none;
+    }
+
+    /* Мягкие световые пятна */
+    .glow-orbs {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: -1;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .glow-orbs::before,
+    .glow-orbs::after {
+      content: "";
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(100px);
+      opacity: 0.5;
+      animation: floatGlow 10s ease-in-out infinite;
+    }
+
+    .glow-orbs::before {
+      width: 350px;
+      height: 350px;
+      background: var(--accent);
+      top: -120px;
+      right: -80px;
+    }
+
+    .glow-orbs::after {
+      width: 280px;
+      height: 280px;
+      background: var(--glow);
+      bottom: 10%;
+      left: -60px;
+      animation-delay: -5s;
+    }
+
+    @keyframes floatGlow {
+      0%, 100% { transform: translate(0, 0) scale(1); opacity: 0.4; }
+      50% { transform: translate(-15px, 15px) scale(1.05); opacity: 0.6; }
+    }
+
+    /* Decorative stars with glow */
+    .stars {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 60%;
+      z-index: -1;
+      pointer-events: none;
+    }
+
+    .stars::before,
+    .stars::after {
+      content: "";
+      position: absolute;
+      width: 5px;
+      height: 5px;
+      background: var(--secondary);
+      border-radius: 50%;
+      box-shadow: 0 0 10px rgba(232, 180, 184, 0.6), 0 0 20px rgba(201, 169, 158, 0.3);
+    }
+
+    .stars::before {
+      top: 15%;
+      left: 20%;
+      animation: twinkle 2.5s ease-in-out infinite;
+    }
+
+    .stars::after {
+      top: 25%;
+      right: 25%;
+      animation: twinkle 3s ease-in-out infinite 0.7s;
+    }
+
+    @keyframes twinkle {
+      0%, 100% { opacity: 0.6; transform: scale(1); }
+      50% { opacity: 1; transform: scale(1.3); filter: brightness(1.2); }
+    }
+
+    /* Entrance animations */
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(32px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes fadeInScale {
+      from {
+        opacity: 0;
+        transform: scale(0.9) translateY(16px);
+      }
+      to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+      }
+    }
+
+    .animate-in {
+      animation: fadeInUp 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .hero .avatar {
+      animation-name: fadeInScale;
+      animation-duration: 1s;
+    }
+
+    .skills-grid .skill-card {
+      animation: fadeInUp 0.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      opacity: 0;
+    }
+
+    .hero .avatar { animation-delay: 0.15s; }
+    .hero h1 { animation-delay: 0.25s; }
+    .hero .title { animation-delay: 0.4s; }
+    .hero .description { animation-delay: 0.55s; }
+    #about { animation-delay: 0.7s; }
+    #skills { animation-delay: 0.85s; }
+    .skills-grid .skill-card:nth-child(1) { animation-delay: 0.95s; }
+    .skills-grid .skill-card:nth-child(2) { animation-delay: 1.05s; }
+    .skills-grid .skill-card:nth-child(3) { animation-delay: 1.15s; }
+    .skills-grid .skill-card:nth-child(4) { animation-delay: 1.25s; }
+    .skills-grid .skill-card:nth-child(5) { animation-delay: 1.35s; }
+    .skills-grid .skill-card:nth-child(6) { animation-delay: 1.45s; }
+    #contact { animation-delay: 1.55s; }
+    footer { animation-delay: 1.7s; }
+
+    /* Layout */
+    .page {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: clamp(1rem, 5vw, 3rem);
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Hero section */
+    header.hero {
+      min-height: 60vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 2rem 0;
+    }
+
+    .hero .avatar,
+    .hero h1,
+    .hero .title,
+    .hero .description,
+    section,
+    footer {
+      opacity: 0;
+    }
+
+    .hero .avatar {
+      width: clamp(100px, 25vw, 180px);
+      height: clamp(100px, 25vw, 180px);
+      border-radius: 50%;
+      object-fit: cover;
+      border: 4px solid var(--accent);
+      box-shadow: 0 0 40px rgba(245, 208, 197, 0.5),
+                  0 8px 32px rgba(201, 169, 158, 0.15);
+      margin-bottom: 1.5rem;
+      transition: box-shadow 0.4s ease, transform 0.4s ease;
+    }
+
+    .hero .avatar:hover {
+      box-shadow: 0 0 50px rgba(250, 212, 192, 0.6),
+                  0 12px 40px rgba(232, 180, 184, 0.2);
+      transform: scale(1.03);
+    }
+
+    .hero h1 {
+      font-size: clamp(2rem, 5vw, 3.5rem);
+      color: var(--text-dark);
+      margin: 0 0 0.5rem;
+      text-shadow: 0 1px 2px rgba(255, 255, 255, 0.8);
+      letter-spacing: 0.05em;
+    }
+
+    .hero .title {
+      font-size: clamp(1.1rem, 2.5vw, 1.4rem);
+      color: var(--primary);
+      margin: 0 0 1rem;
+      font-weight: normal;
+      letter-spacing: 0.1em;
+    }
+
+    .hero .description {
+      font-size: clamp(0.95rem, 2vw, 1.1rem);
+      color: var(--text-dark);
+      max-width: 500px;
+      margin: 0;
+      opacity: 0.9;
+    }
+
+    /* Sections */
+    main {
+      margin-top: 2rem;
+    }
+
+    section {
+      background: var(--card-bg);
+      border-radius: 20px;
+      padding: clamp(1.5rem, 4vw, 2.5rem);
+      margin-bottom: 2rem;
+      box-shadow: 0 4px 24px rgba(201, 169, 158, 0.12),
+                  0 0 0 1px rgba(232, 180, 184, 0.2);
+      transition: box-shadow 0.4s ease, transform 0.4s ease;
+    }
+
+    section:hover {
+      box-shadow: 0 12px 40px rgba(201, 169, 158, 0.18),
+                  0 0 0 1px rgba(232, 180, 184, 0.35);
+      transform: translateY(-2px);
+    }
+
+    section h2 {
+      font-size: clamp(1.4rem, 3vw, 1.8rem);
+      color: var(--primary);
+      margin: 0 0 1rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 2px solid var(--secondary);
+    }
+
+    #about p {
+      margin: 0 0 1rem;
+    }
+
+    #about p:last-child {
+      margin-bottom: 0;
+    }
+
+    /* Skills grid */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+
+    .skill-card {
+      background: linear-gradient(135deg, rgba(245, 208, 197, 0.4), rgba(250, 212, 192, 0.3));
+      border: 2px solid rgba(232, 180, 184, 0.4);
+      border-radius: 16px;
+      padding: 1.25rem;
+      text-align: center;
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+                  box-shadow 0.35s ease,
+                  border-color 0.35s ease,
+                  background 0.35s ease;
+    }
+
+    .skill-card:hover {
+      transform: translateY(-6px) scale(1.02);
+      box-shadow: 0 8px 32px rgba(232, 180, 184, 0.35),
+                  0 0 40px rgba(250, 212, 192, 0.2);
+      border-color: var(--secondary);
+      background: linear-gradient(135deg, rgba(245, 208, 197, 0.6), rgba(250, 212, 192, 0.5));
+    }
+
+    .skill-card span {
+      font-size: 0.9rem;
+      color: var(--text-dark);
+      font-weight: bold;
+    }
+
+    /* Links */
+    .links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+
+    .links a {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.7rem 1.4rem;
+      background: linear-gradient(135deg, rgba(245, 208, 197, 0.5), rgba(250, 212, 192, 0.4));
+      color: var(--primary);
+      text-decoration: none;
+      border-radius: 12px;
+      border: 2px solid rgba(232, 180, 184, 0.5);
+      font-weight: 600;
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+                  box-shadow 0.3s ease,
+                  border-color 0.3s ease,
+                  color 0.3s ease;
+    }
+
+    .links a:hover {
+      transform: translateY(-4px) scale(1.05);
+      box-shadow: 0 8px 28px rgba(232, 180, 184, 0.4),
+                  0 0 30px rgba(250, 212, 192, 0.25);
+      border-color: var(--secondary);
+      color: var(--text-dark);
+    }
+
+    .links a:active {
+      transform: translateY(-1px) scale(1.02);
+      box-shadow: 0 4px 20px rgba(232, 180, 184, 0.3);
+    }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      padding: 2rem 0;
+      color: var(--text-dark);
+      font-size: 0.9rem;
+      opacity: 0.85;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .page {
+        padding: 1rem;
+      }
+
+      header.hero {
+        min-height: 50vh;
+      }
+
+      section {
+        padding: 1.25rem;
+      }
+
+      .skills-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 480px) {
+      .skills-grid {
+        grid-template-columns: 1fr;
+      }
+
+      section {
+        padding: 1rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="glow-orbs"></div>
+  <div class="stars"></div>
+
+  <div class="page">
+    <header class="hero">
+      <img src="avatar.png" alt="Мирко Лялькович" class="avatar animate-in">
+      <h1 class="animate-in">Мирко Лялькович</h1>
+      <p class="title animate-in">Мастер сисесосания и сталкеринга мамы</p>
+      <p class="description animate-in">Профессионально занимаюсь тем, что умею лучше всех. Мама подтверждает. (Свидетелей нет. Я девочка.)</p>
+    </header>
+
+    <main>
+      <section id="about" class="animate-in">
+        <h2>О себе</h2>
+        <p>С детства мечтала быть рядом с мамой 24/7. Мечта сбылась — теперь это называется «профессия». Опыт: 0 лет формально, бесконечность по ощущениям. Номинантка премии «Дочь года» (мама не знает об этой премии, но я уже готовлю речь).</p>
+        <p>Главное достижение: знаю мамино расписание лучше, чем она сама. Могу предсказать, когда она пойдёт на кухню. Хобби: прятаться за углом и делать «Бу!», когда мама не ожидает. Реакция стабильно предсказуемая.</p>
+        <p>Планы на будущее: освоить сталкеринг папы (сложнее — он реже дома), получить патент на методику «Как всегда быть рядом, но так, чтобы не мешало». Мама, если читаешь — это шутка. Или нет.</p>
+      </section>
+
+      <section id="skills" class="animate-in">
+        <h2>Навыки</h2>
+        <div class="skills-grid">
+          <div class="skill-card"><span>Тихий шаг</span></div>
+          <div class="skill-card"><span>Моментальное «Бу!»</span></div>
+          <div class="skill-card"><span>Сисесосание</span></div>
+          <div class="skill-card"><span>Сталкеринг</span></div>
+          <div class="skill-card"><span>Мамина тень</span></div>
+          <div class="skill-card"><span>Неподражаемое лицо</span></div>
+        </div>
+      </section>
+
+      <section id="contact" class="animate-in">
+        <h2>Контакты</h2>
+        <div class="links">
+          <a href="mailto:mirko@mama.sweet">Написать маме</a>
+          <a href="tel:+380000000000">Позвонить папе</a>
+          <a href="#about">Узнать больше</a>
+        </div>
+      </section>
+    </main>
+
+    <footer class="animate-in">
+      &copy; 2025. Мирко Лялькович. Мама в курсе. Наверное.
+    </footer>
+  </div>
+</body>
+</html>
